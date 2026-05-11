@@ -1,0 +1,137 @@
+:root {
+  --bg: #faf8f1;
+  --fg: #1a1a1a;
+  --muted: #5c5c5c;
+  --accent: #111;
+  --card: #ffffff;
+  --border: #e3ddc8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+header {
+  padding: 2rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h1 { margin: 0; letter-spacing: 0.5px; }
+.tag { margin: 0.5rem 0 0; color: var(--muted); }
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.pipeline {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.stage {
+  flex: 1 1 180px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.stage span {
+  display: inline-block;
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  line-height: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.stage strong { font-size: 1rem; }
+.stage em { font-style: normal; color: var(--muted); font-size: 0.85rem; }
+.arrow {
+  align-self: center;
+  color: var(--muted);
+  font-size: 1.25rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fdfcf6;
+  resize: vertical;
+}
+
+.actions {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+button:hover { opacity: 0.9; }
+
+#status { color: var(--muted); font-size: 0.9rem; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+th, td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th { background: #f4efdb; }
+
+pre {
+  background: #f4efdb;
+  padding: 0.75rem;
+  border-radius: 8px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.hidden { display: none; }
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CodeAudit-MA — Multi-Agent Code Quality Auditor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>CodeAudit-MA</h1>
+    <p class="tag">Multi-Agent Code Quality Auditor &middot; long-chain reasoning + closed-loop verification</p>
+  </header>
+
+  <main>
+    <section class="pipeline">
+      <div class="stage"><span>1</span><strong>Scanner</strong><em>AST sweep</em></div>
+      <div class="arrow">&rarr;</div>
+      <div class="stage"><span>2</span><strong>Analyzer</strong><em>chain-of-thought priority</em></div>
+      <div class="arrow">&rarr;</div>
+      <div class="stage"><span>3</span><strong>FixGenerator</strong><em>minimal patch</em></div>
+      <div class="arrow">&rarr;</div>
+      <div class="stage"><span>4</span><strong>Verifier</strong><em>syntax + tests</em></div>
+    </section>
+
+    <section class="card">
+      <h2>Paste a Python snippet</h2>
+      <textarea id="code" spellcheck="false" rows="14" placeholder="# paste a Python file here…
+def fetch(items=[]):
+    items.append('x')
+    try:
+        return items
+    except:
+        print('oops')
+"></textarea>
+      <div class="actions">
+        <button id="run">Run audit</button>
+        <span id="status"></span>
+      </div>
+    </section>
+
+    <section id="results" class="card hidden">
+      <h2>Audit report</h2>
+      <p id="summary"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Pri</th><th>Kind</th><th>Loc</th>
+            <th>Confidence</th><th>Verified</th><th>Description</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <details>
+        <summary>Raw JSON</summary>
+        <pre id="raw"></pre>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <small>Backed by 4 agents &middot; pluggable LLM (heuristic / OpenAI / MiMo)</small>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
